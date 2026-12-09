@@ -1,7 +1,7 @@
 {
   "name": "pi-context-boost",
-  "version": "0.1.4",
-  "description": "Static workspace tree prompt section and head+tail bash output rebuild for the Pi coding agent",
+  "version": "0.1.5",
+  "description": "Static workspace tree injection (prompt-cache friendly) and head+tail bash output budget extension for pi coding agent",
   "type": "module",
   "license": "MIT",
   "author": "FireChickenMP4",

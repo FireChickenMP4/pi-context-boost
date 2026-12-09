@@ -30,7 +30,7 @@ pi -e ~/Projects/pi-context-boost
 
 # install as a package: npm, git tag, or a local path
 pi install npm:pi-context-boost
-pi install git:github.com/FireChickenMP4/pi-context-boost@v0.1.4
+pi install git:github.com/FireChickenMP4/pi-context-boost@v0.1.5
 pi install ~/Projects/pi-context-boost
 ```
 
