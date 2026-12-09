@@ -148,6 +148,17 @@ test("headLines 可显式指定，尾段行预算随之变化", () => {
 	assert.deepEqual(result.tailRange, { start: 44, end: 50 });
 });
 
+test("headLines 超过正文行预算时不撑破 maxLines", () => {
+	// 回归：headLines 曾无上限兜底，10 + 标记行 + 1 会得到 12 行 > maxLines 10。
+	const result = truncateOutput(lines(50), { maxLines: 10, maxBytes: 4096, headBytes: 100, headLines: 10 });
+	assert.equal(result.mode, "middle");
+	assert.equal(result.headRange?.end, 8);
+	assert.deepEqual(result.tailRange, { start: 50, end: 50 });
+	assert.equal(result.outputLines, 10);
+	assert.equal(result.outputLines <= 10, true);
+	assert.equal(result.body.split("\n").length, 10);
+});
+
 test("单行宽上限：超出部分换成省略号且总长不超过上限", () => {
 	const line = "y".repeat(200);
 	const capped = applyColumnCap(line, 40);

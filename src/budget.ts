@@ -245,7 +245,11 @@ export function truncateOutput(text: string, options: OutputBudgetOptions = {}):
 	if (headBudgetRaw > 0 && maxLines >= 3 && totalLines > 1 && maxBytes > 1) {
 		// 标记行占一行，正文行预算按 maxLines - 1 分配。
 		const contentLines = Math.max(2, maxLines - 1);
-		const headLineBudget = clampOption(options.headLines, Math.ceil(contentLines / 2), 1);
+		// headLines 可能由外部传入且超过正文预算：留一行给尾段，否则 total 行数会超过 maxLines。
+		const headLineBudget = Math.min(
+			clampOption(options.headLines, Math.ceil(contentLines / 2), 1),
+			contentLines - 1,
+		);
 		const tailLineBudget = Math.max(1, contentLines - headLineBudget);
 		const headBudget = Math.min(headBudgetRaw, maxBytes - 1);
 		const tailBudget = maxBytes - headBudget;

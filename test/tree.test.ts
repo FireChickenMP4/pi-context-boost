@@ -158,18 +158,13 @@ test("嵌套 .gitignore：规则以所在目录为基准，深层覆盖浅层", 
 
 	const tree = await buildWorkspaceTree(root, { maxDepth: 5 });
 	const lines = tree.rendered.split("\n");
-	assert.equal(lines.some((line) => line.endsWith("sub/only.log")), false, "深层 ! 反选命中同名文件");
-	assert.equal(
-		lines.some((line) => line.includes("sub/notes.log")),
-		false,
-		"上层 *.log 对子目录同样生效",
-	);
-	assert.equal(lines.some((line) => line.includes("gen/")), false);
-	assert.equal(
-		lines.some((line) => line.includes("deep/only.log")),
-		false,
-		"上层规则未被反选覆盖",
-	);
+	// 渲染只输出缩进后的裸文件名，不含相对路径；所以按条目名命中次数断言，
+	// 用 "sub/xxx" 这种路径做 include/endsWith 会永远为 false（假绿）。
+	const hits = (name: string) => lines.filter((line) => line.includes(name)).length;
+	assert.equal(hits("only.log"), 2, "sub 的非锚定 !only.log 同时反选了同层与深层的同名文件");
+	assert.equal(hits("notes.log"), 0, "上层 *.log 对子目录同样生效");
+	assert.equal(hits("gen/"), 0, "非锚定目录规则在任意层级生效");
+	assert.equal(hits("skip.txt"), 0);
 });
 
 test("isIgnored：锚定、目录限定与最后命中获胜", () => {
