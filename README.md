@@ -28,12 +28,13 @@ Rebuilt output looks like this:
 # try it for one invocation, no settings change
 pi -e ~/Projects/pi-context-boost
 
-# install as a package: git tag or a local path
-pi install git:github.com/FireChickenMP4/pi-context-boost@v0.1.0
+# install as a package: npm, git tag, or a local path
+pi install npm:pi-context-boost
+pi install git:github.com/FireChickenMP4/pi-context-boost@v0.1.1
 pi install ~/Projects/pi-context-boost
 ```
 
-Requires Pi 1.8.0 or newer. The package only uses the public `@earendil-works/pi-coding-agent` API. Not on npm yet.
+Requires Pi 1.8.0 or newer. The package only uses the public `@earendil-works/pi-coding-agent` API.
 
 ## Defaults and boundaries
 
