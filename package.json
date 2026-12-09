@@ -17,6 +17,9 @@
     "url": "git+https://github.com/FireChickenMP4/pi-context-boost.git"
   },
   "homepage": "https://github.com/FireChickenMP4/pi-context-boost#readme",
+  "bugs": {
+    "url": "https://github.com/FireChickenMP4/pi-context-boost/issues"
+  },
   "engines": {
     "node": ">=22.18"
   },
